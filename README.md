@@ -2,7 +2,7 @@
 
 [![Reproduction checks](https://github.com/aarnavbhat23/censor-aware-peptide-models/actions/workflows/likelihood.yml/badge.svg)](https://github.com/aarnavbhat23/censor-aware-peptide-models/actions/workflows/likelihood.yml)
 
-Train on what a MIC observation says, including the part it does **not** say.
+This study compares ways to fit assay data when a paper reports a concentration bound instead of an exact measurement.
 
 `MIC >64 µM` contributes a Gaussian survival probability, not a fabricated measurement at 64. This repository combines a stable censored likelihood, frozen ESM-2 representations, trainable potency heads, a synthetic identifiability check, and publication-held-out evaluation on a real literature-extracted assay table.
 
@@ -35,7 +35,7 @@ python chembl_fetch.py
 
 All six heads, predictions, per-document comparisons, original page checksums and 2,000 exclusions are in `results/chembl-herg/`. The pinned raw JSONL snapshot is included under ChEMBL CC BY-SA 3.0; code is MIT. hERG small-molecule IC50 and peptide MIC are different domains, kept separate throughout. Cell safety or therapeutic utility is not inferred.
 
-## First experiment: an honest failure to beat the baseline
+## Peptide assay results
 
 The upstream table has 6,448 rows. We retain **5,048 molar observations, 488 unique sequences and 11 papers**; 3,153 observations are censored. Another 1,400 mass-concentration rows are excluded because molecular weights and chemistry are not supplied. No molar/mass conversion is guessed.
 
